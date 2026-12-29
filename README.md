@@ -1,32 +1,37 @@
-# pandepth
+# PanDepth
 
-TAFFISH wrapper for [PanDepth](https://github.com/HuiyangYu/PanDepth), an
-ultrafast genomic coverage and depth calculator for SAM, BAM, CRAM, and PAF
-alignment files.
+PanDepth calculates genomic coverage and read depth from SAM, BAM, CRAM or PAF alignments.
 
-This app packages upstream PanDepth `v2.26` as `pandepth 2.26-r2`. The default
-TAFFISH command runs the upstream `pandepth` executable directly, and command
-mode remains enabled so the same container environment can also be inspected
-explicitly with `taf-pandepth pandepth ...`.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Release `2.26-r2` is a help-only TAFFISH update. It keeps the upstream
-software, Dockerfile, runtime dependencies, smoke tests, and command behavior
-unchanged from `2.26-r1`, and refreshes the terminal `taf-pandepth --help`
-text.
+**TAFFISH Tool** · `pandepth` · `2.26-r2` · [Upstream](https://github.com/HuiyangYu/PanDepth) · [TAFFISH Hub](https://taffish.github.io/en/apps/pandepth/2.26-r2/)
 
-Package metadata:
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-```text
-name: pandepth
-command: taf-pandepth
-version: 2.26-r2
-kind: tool
-image: ghcr.io/taffish/pandepth:2.26-r2
-upstream release: v2.26
-upstream runtime version: [v2.26] in help banner
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install pandepth 2.26-r2
 ```
 
 ## Quick Start
+
+Use `sample.bam` in a writable directory; this example does not require a BAM index.
+
+```sh
+taf-pandepth-v2.26-r2 -i sample.bam -o sample -t 8
+```
+
+Inspect `sample.chr.stat.gz` for coverage and mean depth by reference sequence.
+
+## Usage
+
+### Additional examples
 
 Show the TAFFISH package version:
 
@@ -58,18 +63,7 @@ taf-pandepth -i sample.bam -a -o sample.sites -t 8
 taf-pandepth -i sample.cram -r reference.fa -c -o sample.gc -t 8
 ```
 
-## Input Notes
-
-`-i` accepts SAM, BAM, CRAM, PAF, or a `.list` file containing one input path per
-line. PAF input may be gzip-compressed, but PanDepth expects PAF records to
-include CIGAR information. For Minimap2 or Winnowmap-generated PAF, use the
-aligner's CIGAR-producing option, such as Minimap2 `-c`.
-
-Sorted and indexed BAM/CRAM files are not required. If matching indexes are
-present, PanDepth can use them for multi-threaded acceleration. CRAM decoding
-and GC calculation require `-r reference.fa`.
-
-## Main Options
+### Main Options
 
 ```text
 -i FILE       input SAM/BAM/CRAM/PAF file, or a .list file
@@ -88,7 +82,28 @@ and GC calculation require `-r reference.fa`.
 -h            upstream help
 ```
 
-## Outputs
+### TAFFISH help
+
+```sh
+taf-pandepth-v2.26-r2 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/pandepth/2.26-r2/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Input Notes
+
+`-i` accepts SAM, BAM, CRAM, PAF, or a `.list` file containing one input path per
+line. PAF input may be gzip-compressed, but PanDepth expects PAF records to
+include CIGAR information. For Minimap2 or Winnowmap-generated PAF, use the
+aligner's CIGAR-producing option, such as Minimap2 `-c`.
+
+Sorted and indexed BAM/CRAM files are not required. If matching indexes are
+present, PanDepth can use them for multi-threaded acceleration. CRAM decoding
+and GC calculation require `-r reference.fa`.
+
+### Outputs
 
 PanDepth writes gzip-compressed tabular outputs using the `-o` prefix:
 
@@ -103,7 +118,43 @@ PREFIX.SiteDepth.gz    per-site depth when -a is used
 When `-c -r reference.fa` is used, GC columns are added to the relevant summary
 files.
 
-## Container Contents
+## Technical Details
+
+Release: [v2.26-r2](https://github.com/taffish/pandepth/tree/v2.26-r2) · [Package manifest](https://github.com/taffish/pandepth/blob/eaf71320984dbdab5635f457c822d364b15198b0/taffish.toml) · Image: `ghcr.io/taffish/pandepth:2.26-r2`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [PanDepth](https://github.com/HuiyangYu/PanDepth), an
+ultrafast genomic coverage and depth calculator for SAM, BAM, CRAM, and PAF
+alignment files.
+
+This app packages upstream PanDepth `v2.26` as `pandepth 2.26-r2`. The default
+TAFFISH command runs the upstream `pandepth` executable directly, and command
+mode remains enabled so the same container environment can also be inspected
+explicitly with `taf-pandepth pandepth ...`.
+
+Release `2.26-r2` is a help-only TAFFISH update. It keeps the upstream
+software, Dockerfile, runtime dependencies, smoke tests, and command behavior
+unchanged from `2.26-r1`, and refreshes the terminal `taf-pandepth --help`
+text.
+
+Package metadata:
+
+```text
+name: pandepth
+command: taf-pandepth
+version: 2.26-r2
+kind: tool
+image: ghcr.io/taffish/pandepth:2.26-r2
+upstream release: v2.26
+upstream runtime version: [v2.26] in help banner
+```
+
+</details>
+
+<details>
+<summary>Container Contents</summary>
 
 The image contains:
 
@@ -119,7 +170,10 @@ Samtools, Minimap2, Winnowmap, BEDTools, or index-building helpers. Prepare SAM,
 BAM, CRAM, PAF, BED, GFF/GTF, and reference FASTA inputs outside this app, then
 pass those files to `taf-pandepth`.
 
-## Build Notes
+</details>
+
+<details>
+<summary>Build Notes</summary>
 
 The Dockerfile builds from the upstream `v2.26` source tag and verifies commit
 `afc2e5f10c60384dc5574846fadf8dba67476b44`. The upstream release also provides
@@ -135,7 +189,10 @@ linux/amd64
 linux/arm64
 ```
 
-## Smoke Coverage
+</details>
+
+<details>
+<summary>Smoke Coverage</summary>
 
 The package smoke checks are self-contained and offline. They verify:
 
@@ -153,7 +210,27 @@ GC-column output with -c -r
 Smoke tests validate the container and a small functional path. They do not
 replace full biological validation on real sequencing or assembly datasets.
 
-## Upstream
+</details>
+
+<details>
+<summary>Maintainer Commands</summary>
+
+```sh
+taf check
+taf build
+docker build -t ghcr.io/taffish/pandepth:2.26-r2 -f docker/Dockerfile .
+taf publish --release --dry-run
+```
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
 
 - Project: PanDepth
 - Source: <https://github.com/HuiyangYu/PanDepth>
@@ -163,16 +240,11 @@ replace full biological validation on real sequencing or assembly datasets.
 - DOI: <https://doi.org/10.1093/bib/bbae197>
 - PMID: <https://pubmed.ncbi.nlm.nih.gov/38701418/>
 
-## Maintainer Commands
-
-```sh
-taf check
-taf build
-docker build -t ghcr.io/taffish/pandepth:2.26-r2 -f docker/Dockerfile .
-taf publish --release --dry-run
-```
-
-## License
+### License
 
 The TAFFISH packaging files are licensed under Apache-2.0. Upstream PanDepth is
 distributed under the MIT License.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
