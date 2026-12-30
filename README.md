@@ -8,6 +8,10 @@ PanDepth calculates genomic coverage and read depth from SAM, BAM, CRAM or PAF a
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+PanDepth 2.26 provides `pandepth` for depth and coverage summaries from SAM, BAM, CRAM or PAF alignments. CRAM decoding and GC calculations require a user-supplied reference FASTA.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
