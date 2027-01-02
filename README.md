@@ -8,7 +8,7 @@ PanDepth is developed by the [PanDepth project](https://github.com/HuiyangYu/Pan
 
 **TAFFISH Tool** · `pandepth` · `2.26-r2`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/pandepth/2.26-r2/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/pandepth/2.26-r2/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/pandepth) and [GHCR](https://github.com/taffish/pandepth/pkgs/container/pandepth).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
