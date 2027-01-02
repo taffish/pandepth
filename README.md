@@ -2,9 +2,14 @@
 
 PanDepth calculates genomic coverage and read depth from SAM, BAM, CRAM or PAF alignments.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+PanDepth is developed by the [PanDepth project](https://github.com/HuiyangYu/PanDepth). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `pandepth` · `2.26-r2` · [Upstream](https://github.com/HuiyangYu/PanDepth) · [TAFFISH Hub](https://taffish.github.io/en/apps/pandepth/2.26-r2/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `pandepth` · `2.26-r2`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/pandepth/2.26-r2/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/pandepth) and [GHCR](https://github.com/taffish/pandepth/pkgs/container/pandepth).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
